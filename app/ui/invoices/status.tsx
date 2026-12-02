@@ -19,12 +19,12 @@ export default function InvoiceStatus({
     >
       {status === 'paid' ? (
         <>
-          Lunas
+          Paid
           <CheckIcon className="h-4 w-4" />
         </>
       ) : (
         <>
-          Menunggu
+          Pending
           <ClockIcon className="h-4 w-4" />
         </>
       )}

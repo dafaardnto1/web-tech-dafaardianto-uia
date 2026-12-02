@@ -30,7 +30,7 @@ export default function Search({
   return (
     <div className="relative flex flex-1 flex-shrink-0">
       <label htmlFor="invoice-search" className="sr-only">
-        Cari invoice
+        Search invoices
       </label>
       <input
         id="invoice-search"

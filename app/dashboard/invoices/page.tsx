@@ -28,7 +28,7 @@ export default async function Page({ searchParams }: InvoicesPageProps) {
       <h1 className={`${lusitana.className} text-2xl`}>Invoices</h1>
       <div className="mt-4 flex w-full items-center justify-between gap-2 md:mt-8">
         <Suspense fallback={<div className="h-10 flex-1 rounded-md bg-gray-100" />}>
-          <Search placeholder="Cari invoice..." />
+          <Search placeholder="Search invoices..." />
         </Suspense>
       </div>
       <Suspense key={`${query}-${currentPage}`} fallback={<InvoicesTableSkeleton />}>

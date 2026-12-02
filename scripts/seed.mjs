@@ -41,7 +41,7 @@ const password = await bcrypt.hash('123456', 10);
 await sql`
   INSERT INTO users (id, name, email, password)
   VALUES ('410544b2-4001-4271-9855-fec4b6ed3a0e', 'User', 'user@nextmail.com', ${password})
-  ON CONFLICT (email) DO UPDATE SET password = EXCLUDED.password
+  ON CONFLICT (email) DO NOTHING
 `;
 
 const customers = [
@@ -67,6 +67,18 @@ await sql`
     ('3', ${customers[2][0]}, 3040, 'paid', '2023-12-28'),
     ('4', ${customers[3][0]}, 44800, 'paid', '2023-12-28'),
     ('5', ${customers[0][0]}, 34577, 'pending', '2023-12-28')
+  ON CONFLICT (id) DO NOTHING
+`;
+
+await sql`
+  INSERT INTO invoices (id, customer_id, amount, status, date) VALUES
+    ('6', ${customers[1][0]}, 500, 'paid', '2023-08-19'),
+    ('7', ${customers[2][0]}, 54246, 'pending', '2023-07-16'),
+    ('8', ${customers[3][0]}, 666, 'pending', '2023-06-27'),
+    ('9', ${customers[0][0]}, 1250, 'paid', '2023-06-17'),
+    ('10', ${customers[1][0]}, 3040, 'paid', '2023-05-10'),
+    ('11', ${customers[2][0]}, 15795, 'pending', '2023-04-04'),
+    ('12', ${customers[3][0]}, 44800, 'paid', '2023-03-19')
   ON CONFLICT (id) DO NOTHING
 `;
 

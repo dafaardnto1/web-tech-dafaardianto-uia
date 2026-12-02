@@ -15,7 +15,7 @@ export default async function InvoicesTable({
   if (invoices.length === 0) {
     return (
       <p className="mt-6 rounded-xl bg-gray-50 p-6 text-center text-sm text-gray-500">
-        Tidak ada invoice yang cocok dengan pencarian.
+        No invoices match your search.
       </p>
     );
   }
@@ -59,16 +59,16 @@ export default async function InvoicesTable({
             <thead className="rounded-lg text-left text-sm font-normal">
               <tr>
                 <th scope="col" className="px-4 py-5 font-medium sm:pl-6">
-                  Pelanggan
+                  Customer
                 </th>
                 <th scope="col" className="px-3 py-5 font-medium">
                   Email
                 </th>
                 <th scope="col" className="px-3 py-5 font-medium">
-                  Jumlah
+                  Amount
                 </th>
                 <th scope="col" className="px-3 py-5 font-medium">
-                  Tanggal
+                  Date
                 </th>
                 <th scope="col" className="px-3 py-5 font-medium">
                   Status
