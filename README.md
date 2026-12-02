@@ -1,7 +1,7 @@
 <div align="center">
   <img src="./public/logo/uialogo.png" alt="Logo Universitas Islam As-Syafi'iyah" width="330" />
   <h1>Web Teknologi · UIA</h1>
-  <p>Dashboard pembelajaran dengan alur autentikasi dari antarmuka hingga database.</p>
+  <p>Project Web Teknologi · Pertemuan 9–11 · Dashboard dan pengelolaan invoice.</p>
   <p>Project Ini Dalam Tahap Pengembangan.</p>
   <p>
     <img alt="Dibuat oleh Dafa Ardianto" src="https://img.shields.io/badge/Dibuat_oleh-Dafa_Ardianto-173B66?style=for-the-badge">
@@ -22,7 +22,7 @@
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white">
   <img alt="Tailwind CSS 4" src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white">
   <img alt="Auth.js" src="https://img.shields.io/badge/Auth.js-Credentials-6D5EF5">
-  <img alt="Vercel Postgres" src="https://img.shields.io/badge/Database-Vercel_Postgres-111827?logo=postgresql&logoColor=white">
+  <img alt="PostgreSQL" src="https://img.shields.io/badge/Database-PostgreSQL-111827?logo=postgresql&logoColor=white">
 </p>
 
 <p align="center">
@@ -31,13 +31,13 @@
 
 ## Tentang Proyek
 
-Proyek pembelajaran Web Teknologi ini dibuat dengan Next.js App Router. Pengunjung dapat melihat halaman utama, masuk dengan akun, lalu membuka dashboard yang dilindungi autentikasi. Antarmukanya memakai palet biru, latar bernuansa glass, dan navigasi dashboard yang tetap stabil saat konten halaman berganti.
+Project pembelajaran Web Teknologi ini dibuat dengan Next.js App Router dan mencakup materi Pertemuan 9–11: ringkasan dashboard, pencarian serta pagination invoice, dan CRUD invoice. Pengguna masuk melalui Auth.js untuk membuka dashboard yang dilindungi autentikasi.
 
-> **Catatan ruang lingkup:** autentikasi dan pengelolaan invoice menggunakan Vercel Postgres. Halaman Customers masih berupa kerangka tampilan.
+Database PostgreSQL diakses melalui `@vercel/postgres` dan dapat menggunakan connection string Neon. Halaman Customers masih berupa kerangka tampilan; fokus pengelolaan data saat ini adalah invoice.
 
 ## Alur Aplikasi
 
-Animasi di atas menggambarkan alur login yang benar-benar digunakan aplikasi. Diagram berikut merangkum jalur berhasil dan jalur ketika pengguna belum terautentikasi:
+Animasi di atas menggambarkan alur login. Diagram berikut merangkum autentikasi dan fitur yang tersedia setelah pengguna membuka dashboard:
 
 ```mermaid
 flowchart LR
@@ -47,13 +47,17 @@ flowchart LR
     D --> E["bcrypt<br/>Bandingkan password"]
     E --> F["Auth.js<br/>Buat sesi login"]
     F --> G{"Middleware<br/>Akses dashboard"}
-    G -->|Sudah login| H["Dashboard<br/>Home · Customers · Invoices"]
+    G -->|Sudah login| H["Dashboard"]
     G -->|Belum login| I["Kembali ke /login"]
+    H --> J["P09 · Dashboard<br/>Revenue chart · ringkasan · invoice terbaru"]
+    H --> K["P10 · Invoices<br/>Pencarian · tabel · pagination"]
+    K --> L["P11 · Invoice CRUD<br/>Create · Edit · Delete"]
 
     classDef browser fill:#eaf2ff,stroke:#4b83d1,color:#19375f
     classDef server fill:#f0edff,stroke:#8170d4,color:#322768
     classDef database fill:#e8f7f2,stroke:#39a48d,color:#155e50
     class A,H,I browser
+    class J,K,L browser
     class B,C,E,F,G server
     class D database
 ```
@@ -80,8 +84,9 @@ flowchart LR
 | Halaman utama dan navigasi ke login | Tersedia |
 | Login credentials dengan Auth.js | Tersedia, membutuhkan konfigurasi database |
 | Proteksi rute dashboard | Tersedia |
-| Dashboard | Chart revenue, invoice terbaru, dan ringkasan kartu |
-| Invoices | CRUD dengan validasi Zod, pencarian debounce, dan pagination |
+| Pertemuan 9 · Dashboard | Chart revenue, invoice terbaru, dan kartu ringkasan |
+| Pertemuan 10 · Invoices | Tabel invoice, pencarian debounce, dan pagination (6 baris per halaman) |
+| Pertemuan 11 · Invoice CRUD | Buat, edit, dan hapus invoice dengan validasi Zod dan Server Actions |
 | Customers | Kerangka UI; belum terhubung ke data |
 | Transisi halaman dashboard | Hanya konten halaman yang bertransisi; navigasi tetap stabil |
 
@@ -92,7 +97,7 @@ flowchart LR
 | Framework dan routing | Next.js 16 App Router |
 | Antarmuka | React 19, TypeScript, Tailwind CSS 4 |
 | Autentikasi | Auth.js Credentials, Zod, bcrypt |
-| Database | Vercel Postgres (`@vercel/postgres`) |
+| Database | PostgreSQL, termasuk Neon melalui `@vercel/postgres` |
 | Animasi konten | Framer Motion |
 
 ## Struktur Proyek
@@ -101,12 +106,13 @@ flowchart LR
 app/
 ├── dashboard/
 │   ├── customers/page.tsx   # Kerangka halaman Customers
-│   ├── invoices/             # Daftar, buat, dan edit invoice
+│   ├── invoices/             # Daftar, pencarian, pagination, create, dan edit
 │   ├── layout.tsx           # Navigasi bersama dan transisi konten
-│   └── page.tsx             # Kerangka halaman Dashboard
+│   └── page.tsx             # Dashboard P09: chart, ringkasan, invoice terbaru
 ├── lib/
 │   ├── actions.ts           # Server Actions autentikasi dan CRUD invoice
-│   └── data.ts              # Query dashboard, customer, dan invoice
+│   ├── data.ts              # Query dashboard, customer, dan invoice
+│   └── definitions.ts       # Tipe dan skema validasi
 ├── login/
 │   └── page.tsx             # Form login
 ├── ui/
@@ -118,6 +124,7 @@ app/
 auth.config.ts               # Aturan autentikasi dan akses rute
 auth.ts                      # Provider Credentials dan lookup pengguna
 middleware.ts                # Proteksi rute
+scripts/seed.mjs             # Membuat tabel dan mengisi data demo
 ```
 
 ## Mulai di Lokal
@@ -136,29 +143,24 @@ npm install
 
 ### 2. Atur environment
 
-Buat file `.env.local` di root proyek:
+Buat file `.env` di root proyek. File ini digunakan Next.js dan perintah seed:
 
 ```env
 AUTH_SECRET="ganti-dengan-secret-acak-yang-kuat"
 POSTGRES_URL="postgres://user:password@host:5432/database"
 ```
 
-Jangan commit `.env.local` atau membagikan nilai secret dan kredensial database.
+Jangan commit `.env` atau membagikan nilai secret dan kredensial database.
 
-### 3. Siapkan data pengguna
+### 3. Siapkan database
 
-Aplikasi membaca tabel `users` dengan kolom `email` dan `password`; kolom `id` dan `name` juga digunakan oleh tipe pengguna. Buat tabel tersebut di database dan isi akun dengan password yang sudah di-hash menggunakan bcrypt. Proyek ini belum menyediakan registrasi atau seed akun otomatis.
+Jalankan seed untuk membuat tabel `users`, `customers`, `invoices`, dan `revenue`, lalu mengisi data demo:
 
-Contoh struktur tabel minimal:
-
-```sql
-CREATE TABLE users (
-  id TEXT PRIMARY KEY,
-  name TEXT,
-  email TEXT UNIQUE NOT NULL,
-  password TEXT NOT NULL
-);
+```bash
+npm run seed
 ```
+
+Seed menyiapkan akun demo dan data invoice/dashboard. Jalankan hanya pada database development; seed dapat menulis data ke database yang ditentukan oleh `POSTGRES_URL`. Aplikasi belum menyediakan registrasi pengguna.
 
 ### 4. Jalankan aplikasi
 
