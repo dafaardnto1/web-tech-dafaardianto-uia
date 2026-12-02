@@ -1,9 +1,11 @@
+import { connection } from 'next/server';
 import { lusitana } from '@/app/ui/fonts';
 import Breadcrumbs from '@/app/ui/invoices/breadcrumbs';
 import CreateForm from '@/app/ui/invoices/create-form';
 import { fetchCustomers } from '@/app/lib/data';
 
 export default async function Page() {
+  await connection();
   const customers = await fetchCustomers();
 
   return (

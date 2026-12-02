@@ -33,7 +33,7 @@
 
 Proyek pembelajaran Web Teknologi ini dibuat dengan Next.js App Router. Pengunjung dapat melihat halaman utama, masuk dengan akun, lalu membuka dashboard yang dilindungi autentikasi. Antarmukanya memakai palet biru, latar bernuansa glass, dan navigasi dashboard yang tetap stabil saat konten halaman berganti.
 
-> **Catatan ruang lingkup:** autentikasi terhubung ke database. Halaman Dashboard, Customers, dan Invoices saat ini masih berupa kerangka tampilan; fitur pengelolaan data (CRUD) belum diimplementasikan.
+> **Catatan ruang lingkup:** autentikasi dan pengelolaan invoice menggunakan Vercel Postgres. Halaman Customers masih berupa kerangka tampilan.
 
 ## Alur Aplikasi
 
@@ -81,7 +81,7 @@ flowchart LR
 | Login credentials dengan Auth.js | Tersedia, membutuhkan konfigurasi database |
 | Proteksi rute dashboard | Tersedia |
 | Dashboard | Chart revenue, invoice terbaru, dan ringkasan kartu |
-| Invoices | Tabel invoice dari database dengan pencarian debounce dan pagination |
+| Invoices | CRUD dengan validasi Zod, pencarian debounce, dan pagination |
 | Customers | Kerangka UI; belum terhubung ke data |
 | Transisi halaman dashboard | Hanya konten halaman yang bertransisi; navigasi tetap stabil |
 
@@ -101,16 +101,16 @@ flowchart LR
 app/
 ├── dashboard/
 │   ├── customers/page.tsx   # Kerangka halaman Customers
-│   ├── invoices/page.tsx    # Pencarian dan pagination invoice
+│   ├── invoices/             # Daftar, buat, dan edit invoice
 │   ├── layout.tsx           # Navigasi bersama dan transisi konten
 │   └── page.tsx             # Kerangka halaman Dashboard
 ├── lib/
-│   ├── actions.ts           # Server Action untuk login
-│   └── data.ts              # Query dashboard dan invoice
+│   ├── actions.ts           # Server Actions autentikasi dan CRUD invoice
+│   └── data.ts              # Query dashboard, customer, dan invoice
 ├── login/
 │   └── page.tsx             # Form login
 ├── ui/
-│   ├── invoices/            # Tabel, status, dan pagination invoice
+│   ├── invoices/            # Form, tabel, status, dan tombol invoice
 │   ├── search.tsx           # Kolom pencarian invoice
 │   └── page-transition.tsx  # Animasi konten halaman
 ├── layout.tsx               # Root layout dan metadata
