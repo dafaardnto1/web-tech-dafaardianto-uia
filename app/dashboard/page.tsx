@@ -1,10 +1,39 @@
-export default function Page() {
+import { Card } from '@/app/dashboard/cards';
+import RevenueChart from '@/app/dashboard/revenue-chart';
+import LatestInvoices from '@/app/dashboard/latest-invoices';
+import { lusitana } from '@/app/ui/fonts';
+import {
+  fetchRevenue,
+  fetchLatestInvoices,
+  fetchCardData,
+} from '@/app/lib/data';
+
+export default async function Page() {
+  const revenue = await fetchRevenue();
+  const latestInvoices = await fetchLatestInvoices();
+  const {
+    numberOfInvoices,
+    numberOfCustomers,
+    totalPaidInvoices,
+    totalPendingInvoices,
+  } = await fetchCardData();
+
   return (
-    <main className="p-4 md:p-6">
-      <div className="rounded-3xl bg-slate-200/80 backdrop-blur-2xl border border-white/70 p-6 md:p-8 shadow-xl shadow-slate-400/35">
-        <h1 className="text-xl font-bold text-slate-950 md:text-2xl">
-          Dashboard Page
-        </h1>
+    <main>
+      <h1 className={`${lusitana.className} mb-4 text-xl text-gray-900 md:text-2xl`}>
+        Dashboard
+      </h1>
+
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <Card title="Collected" type="collected" value={totalPaidInvoices}/>
+        <Card title="Pending" type="pending" value={totalPendingInvoices}/>
+        <Card title="Total Invoices" type="invoices" value={numberOfInvoices}/>
+        <Card title="Total Customers" type="customers" value={numberOfCustomers}/>
+      </div>
+
+      <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-4 lg:grid-cols-8">
+        <RevenueChart revenue={revenue}/>
+        <LatestInvoices latestInvoices={latestInvoices}/>
       </div>
     </main>
   );
