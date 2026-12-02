@@ -1,3 +1,5 @@
+import { z } from 'zod';
+
 export type User = {
   id: string;
   name: string;
@@ -45,4 +47,29 @@ export type InvoiceTable = {
   amount: number;
   date: string;
   status: Invoice['status'];
+};
+
+export type CustomerField = Pick<Customer, 'id' | 'name'>;
+
+export type InvoiceForm = Pick<
+  Invoice,
+  'id' | 'customer_id' | 'amount' | 'status'
+>;
+
+export const InvoiceSchema = z.object({
+  customerId: z.string().min(1, 'Please select a customer.'),
+  amount: z.coerce
+    .number()
+    .positive('Please enter an amount greater than $0.')
+    .max(21_474_836.47, 'The amount is too large.'),
+  status: z.enum(['pending', 'paid']),
+});
+
+export const InvoiceIdSchema = z.string().trim().min(1).max(128);
+
+export type InvoiceActionState = {
+  errors?: Partial<
+    Record<'customerId' | 'amount' | 'status', string[] | undefined>
+  >;
+  message?: string;
 };

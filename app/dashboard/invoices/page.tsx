@@ -4,6 +4,7 @@ import Search from '@/app/ui/search';
 import Pagination from '@/app/ui/invoices/pagination';
 import InvoicesTable from '@/app/ui/invoices/table';
 import InvoicesTableSkeleton from '@/app/ui/invoices/table-skeleton';
+import { CreateInvoice } from '@/app/ui/invoices/buttons';
 import { fetchInvoicesPages } from '@/app/lib/data';
 
 type InvoicesPageProps = {
@@ -30,6 +31,7 @@ export default async function Page({ searchParams }: InvoicesPageProps) {
         <Suspense fallback={<div className="h-10 flex-1 rounded-md bg-gray-100" />}>
           <Search placeholder="Search invoices..." />
         </Suspense>
+        <CreateInvoice />
       </div>
       <Suspense key={`${query}-${currentPage}`} fallback={<InvoicesTableSkeleton />}>
         <InvoicesTable query={query} currentPage={currentPage} />

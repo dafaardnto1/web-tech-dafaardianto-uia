@@ -1,6 +1,8 @@
 import { sql } from '@vercel/postgres';
 import {
   InvoiceTable,
+  CustomerField,
+  InvoiceForm,
   LatestInvoiceRaw,
   Revenue,
 } from './definitions';
@@ -115,5 +117,40 @@ export async function fetchFilteredInvoices(query: string, page: number) {
   } catch (error) {
     console.error('Database Error:', error);
     throw new Error('Failed to fetch filtered invoices.');
+  }
+}
+
+export async function fetchCustomers() {
+  try {
+    const data = await sql<CustomerField>`
+      SELECT id, name
+      FROM customers
+      ORDER BY name ASC
+    `;
+
+    return data.rows;
+  } catch (error) {
+    console.error('Database Error:', error);
+    throw new Error('Failed to fetch customers.');
+  }
+}
+
+export async function fetchInvoiceById(id: string) {
+  try {
+    const data = await sql<InvoiceForm>`
+      SELECT
+        invoices.id,
+        invoices.customer_id,
+        invoices.amount::double precision / 100 AS amount,
+        invoices.status
+      FROM invoices
+      WHERE invoices.id = ${id}
+      LIMIT 1
+    `;
+
+    return data.rows[0];
+  } catch (error) {
+    console.error('Database Error:', error);
+    throw new Error('Failed to fetch invoice.');
   }
 }

@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import InvoiceStatus from '@/app/ui/invoices/status';
+import { DeleteInvoice, UpdateInvoice } from '@/app/ui/invoices/buttons';
 import { fetchFilteredInvoices } from '@/app/lib/data';
 import { formatCurrency, formatDateToLocal } from '@/app/lib/utils';
 
@@ -52,6 +53,10 @@ export default async function InvoicesTable({
                     {formatDateToLocal(invoice.date)}
                   </p>
                 </div>
+                <div className="mt-4 flex justify-end gap-2">
+                  <UpdateInvoice id={invoice.id} />
+                  <DeleteInvoice id={invoice.id} />
+                </div>
               </article>
             ))}
           </div>
@@ -72,6 +77,9 @@ export default async function InvoicesTable({
                 </th>
                 <th scope="col" className="px-3 py-5 font-medium">
                   Status
+                </th>
+                <th scope="col" className="px-3 py-5 font-medium">
+                  <span className="sr-only">Actions</span>
                 </th>
               </tr>
             </thead>
@@ -102,6 +110,12 @@ export default async function InvoicesTable({
                   </td>
                   <td className="whitespace-nowrap px-3 py-3">
                     <InvoiceStatus status={invoice.status} />
+                  </td>
+                  <td className="whitespace-nowrap px-3 py-3">
+                    <div className="flex justify-end gap-3">
+                      <UpdateInvoice id={invoice.id} />
+                      <DeleteInvoice id={invoice.id} />
+                    </div>
                   </td>
                 </tr>
               ))}
