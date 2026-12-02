@@ -36,3 +36,13 @@ export type LatestInvoice = {
 export type LatestInvoiceRaw = Omit<LatestInvoice, 'amount'> & {
   amount: number;
 };
+
+export type InvoiceTable = {
+  id: string;
+  name: string;
+  email: string;
+  image_url: string;
+  amount: number;
+  date: string;
+  status: Invoice['status'];
+};

@@ -1,0 +1,45 @@
+'use client';
+
+import { MagnifyingGlassIcon } from '@heroicons/react/24/outline';
+import { useDebouncedCallback } from 'use-debounce';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+
+export default function Search({
+  placeholder,
+}: {
+  placeholder: string;
+}) {
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const handleSearch = useDebouncedCallback((term: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    const trimmedTerm = term.trim();
+
+    if (trimmedTerm) {
+      params.set('query', trimmedTerm);
+    } else {
+      params.delete('query');
+    }
+
+    params.set('page', '1');
+    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+  }, 300);
+
+  return (
+    <div className="relative flex flex-1 flex-shrink-0">
+      <label htmlFor="invoice-search" className="sr-only">
+        Cari invoice
+      </label>
+      <input
+        id="invoice-search"
+        className="peer block w-full rounded-md border border-gray-200 py-2 pl-10 text-sm outline-2 placeholder:text-gray-500"
+        placeholder={placeholder}
+        defaultValue={searchParams.get('query')?.toString()}
+        onChange={(event) => handleSearch(event.target.value)}
+      />
+      <MagnifyingGlassIcon className="absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500 peer-focus:text-gray-900" />
+    </div>
+  );
+}

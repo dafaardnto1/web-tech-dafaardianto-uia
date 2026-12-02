@@ -80,7 +80,9 @@ flowchart LR
 | Halaman utama dan navigasi ke login | Tersedia |
 | Login credentials dengan Auth.js | Tersedia, membutuhkan konfigurasi database |
 | Proteksi rute dashboard | Tersedia |
-| Dashboard, Customers, dan Invoices | Kerangka UI; belum terhubung ke data |
+| Dashboard | Chart revenue, invoice terbaru, dan ringkasan kartu |
+| Invoices | Tabel invoice dari database dengan pencarian debounce dan pagination |
+| Customers | Kerangka UI; belum terhubung ke data |
 | Transisi halaman dashboard | Hanya konten halaman yang bertransisi; navigasi tetap stabil |
 
 ## Teknologi
@@ -99,14 +101,17 @@ flowchart LR
 app/
 ├── dashboard/
 │   ├── customers/page.tsx   # Kerangka halaman Customers
-│   ├── invoices/page.tsx    # Kerangka halaman Invoices
+│   ├── invoices/page.tsx    # Pencarian dan pagination invoice
 │   ├── layout.tsx           # Navigasi bersama dan transisi konten
 │   └── page.tsx             # Kerangka halaman Dashboard
 ├── lib/
-│   └── actions.ts           # Server Action untuk login
+│   ├── actions.ts           # Server Action untuk login
+│   └── data.ts              # Query dashboard dan invoice
 ├── login/
 │   └── page.tsx             # Form login
 ├── ui/
+│   ├── invoices/            # Tabel, status, dan pagination invoice
+│   ├── search.tsx           # Kolom pencarian invoice
 │   └── page-transition.tsx  # Animasi konten halaman
 ├── layout.tsx               # Root layout dan metadata
 └── page.tsx                 # Halaman utama

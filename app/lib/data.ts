@@ -1,9 +1,12 @@
 import { sql } from '@vercel/postgres';
 import {
+  InvoiceTable,
   LatestInvoiceRaw,
   Revenue,
 } from './definitions';
 import { formatCurrency } from './utils';
+
+const ITEMS_PER_PAGE = 6;
 
 export async function fetchRevenue() {
   try {
@@ -59,5 +62,58 @@ export async function fetchCardData() {
   } catch (error) {
     console.error('Database Error:', error);
     throw new Error('Failed to fetch card data.');
+  }
+}
+
+export async function fetchInvoicesPages(query: string) {
+  try {
+    const searchTerm = `%${query.trim()}%`;
+    const data = await sql`
+      SELECT COUNT(*)
+      FROM invoices
+      JOIN customers ON invoices.customer_id = customers.id
+      WHERE customers.name ILIKE ${searchTerm}
+        OR customers.email ILIKE ${searchTerm}
+        OR invoices.amount::text ILIKE ${searchTerm}
+        OR invoices.status ILIKE ${searchTerm}
+        OR invoices.date::text ILIKE ${searchTerm}
+    `;
+
+    return Math.ceil(Number(data.rows[0].count ?? 0) / ITEMS_PER_PAGE);
+  } catch (error) {
+    console.error('Database Error:', error);
+    throw new Error('Failed to fetch the total number of invoices.');
+  }
+}
+
+export async function fetchFilteredInvoices(query: string, page: number) {
+  try {
+    const searchTerm = `%${query.trim()}%`;
+    const offset = (page - 1) * ITEMS_PER_PAGE;
+    const data = await sql<InvoiceTable>`
+      SELECT
+        invoices.id,
+        customers.name,
+        customers.email,
+        customers.image_url,
+        invoices.amount,
+        invoices.date::text AS date,
+        invoices.status
+      FROM invoices
+      JOIN customers ON invoices.customer_id = customers.id
+      WHERE customers.name ILIKE ${searchTerm}
+        OR customers.email ILIKE ${searchTerm}
+        OR invoices.amount::text ILIKE ${searchTerm}
+        OR invoices.status ILIKE ${searchTerm}
+        OR invoices.date::text ILIKE ${searchTerm}
+      ORDER BY invoices.date DESC, invoices.id
+      LIMIT ${ITEMS_PER_PAGE}
+      OFFSET ${offset}
+    `;
+
+    return data.rows;
+  } catch (error) {
+    console.error('Database Error:', error);
+    throw new Error('Failed to fetch filtered invoices.');
   }
 }

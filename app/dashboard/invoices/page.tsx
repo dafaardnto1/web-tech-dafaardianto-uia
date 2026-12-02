@@ -1,8 +1,43 @@
-export default function Page() {
+import { Suspense } from 'react';
+import { lusitana } from '@/app/ui/fonts';
+import Search from '@/app/ui/search';
+import Pagination from '@/app/ui/invoices/pagination';
+import InvoicesTable from '@/app/ui/invoices/table';
+import InvoicesTableSkeleton from '@/app/ui/invoices/table-skeleton';
+import { fetchInvoicesPages } from '@/app/lib/data';
+
+type InvoicesPageProps = {
+  searchParams: Promise<{
+    query?: string | string[];
+    page?: string | string[];
+  }>;
+};
+
+export default async function Page({ searchParams }: InvoicesPageProps) {
+  const params = await searchParams;
+  const query = typeof params.query === 'string' ? params.query : '';
+  const requestedPage = Number(params.page);
+  const totalPages = await fetchInvoicesPages(query);
+  const currentPage =
+    Number.isSafeInteger(requestedPage) && requestedPage > 0
+      ? Math.min(requestedPage, Math.max(totalPages, 1))
+      : 1;
+
   return (
-    <main className="p-4 md:p-6">
-      <div className="rounded-3xl bg-slate-200/80 backdrop-blur-2xl border border-white/70 p-6 md:p-8 shadow-xl shadow-slate-400/35">
-        <p className="font-bold text-slate-950">Invoices Page</p>
+    <main className="w-full">
+      <h1 className={`${lusitana.className} text-2xl`}>Invoices</h1>
+      <div className="mt-4 flex w-full items-center justify-between gap-2 md:mt-8">
+        <Suspense fallback={<div className="h-10 flex-1 rounded-md bg-gray-100" />}>
+          <Search placeholder="Cari invoice..." />
+        </Suspense>
+      </div>
+      <Suspense key={`${query}-${currentPage}`} fallback={<InvoicesTableSkeleton />}>
+        <InvoicesTable query={query} currentPage={currentPage} />
+      </Suspense>
+      <div className="mt-5 flex w-full justify-center">
+        <Suspense fallback={<div className="h-10 w-32" />}>
+          <Pagination totalPages={totalPages} />
+        </Suspense>
       </div>
     </main>
   );
