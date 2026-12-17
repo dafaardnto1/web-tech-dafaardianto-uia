@@ -1,4 +1,7 @@
 'use client';
+// DAFA ARDIANTO
+// NIM 3420230004
+// TEKNIK INFORMATIKA - WEB TECH
 
 import { motion, AnimatePresence } from 'framer-motion';
 import { usePathname } from 'next/navigation';

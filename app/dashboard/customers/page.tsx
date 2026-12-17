@@ -1,3 +1,7 @@
+// DAFA ARDIANTO
+// NIM 3420230004
+// TEKNIK INFORMATIKA - WEB TECH
+
 export default function Page() {
   return (
     <main className="p-4 md:p-6">

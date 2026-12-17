@@ -1,3 +1,7 @@
+// DAFA ARDIANTO
+// NIM 3420230004
+// TEKNIK INFORMATIKA - WEB TECH
+
 export default function Footer() {
   return (
     <footer className="mt-4 w-full py-4">

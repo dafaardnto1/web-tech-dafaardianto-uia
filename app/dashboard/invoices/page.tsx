@@ -1,3 +1,7 @@
+// DAFA ARDIANTO
+// NIM 3420230004
+// TEKNIK INFORMATIKA - WEB TECH
+
 import { Suspense } from 'react';
 import { lusitana } from '@/app/ui/fonts';
 import Search from '@/app/ui/search';

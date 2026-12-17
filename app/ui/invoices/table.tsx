@@ -1,3 +1,7 @@
+// DAFA ARDIANTO
+// NIM 3420230004
+// TEKNIK INFORMATIKA - WEB TECH
+
 import Image from 'next/image';
 import InvoiceStatus from '@/app/ui/invoices/status';
 import { DeleteInvoice, UpdateInvoice } from '@/app/ui/invoices/buttons';

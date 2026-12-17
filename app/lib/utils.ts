@@ -1,3 +1,7 @@
+// DAFA ARDIANTO
+// NIM 3420230004
+// TEKNIK INFORMATIKA - WEB TECH
+
 import { Revenue } from './definitions';
 
 export const formatCurrency = (amount: number) => {

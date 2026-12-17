@@ -1,3 +1,7 @@
+// DAFA ARDIANTO
+// NIM 3420230004
+// TEKNIK INFORMATIKA - WEB TECH
+
 import Link from 'next/link';
 import NavLinks from '@/app/dashboard/nav-links';
 import Image from 'next/image';

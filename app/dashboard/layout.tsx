@@ -1,3 +1,7 @@
+// DAFA ARDIANTO
+// NIM 3420230004
+// TEKNIK INFORMATIKA - WEB TECH
+
 import SideNav from '@/app/dashboard/sidenav';
 import Footer from '@/app/ui/footer';
 import PageTransition from '@/app/ui/page-transition';

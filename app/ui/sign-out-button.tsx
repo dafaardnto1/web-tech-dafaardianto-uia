@@ -1,4 +1,7 @@
 'use client';
+// DAFA ARDIANTO
+// NIM 3420230004
+// TEKNIK INFORMATIKA - WEB TECH
 
 import { useState } from 'react';
 import { PowerIcon } from '@heroicons/react/24/outline';
